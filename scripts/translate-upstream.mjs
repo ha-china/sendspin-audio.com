@@ -106,14 +106,24 @@ function structuralFingerprint(text) {
     countOf(text, /^[-*+] /gm),
     countOf(text, /^\|.*\|/gm),
     countOf(text, /<\/?[A-Z][A-Za-z0-9.]*[ />]/g),
+    // Frontmatter keys must survive: a dropped `title:`/`description:` fails
+    // Astro's content schema at build time, invisible to the other counters.
+    frontmatterKeyCount(text),
   ];
+}
+
+// Number of top-level keys inside the frontmatter block, 0 when absent.
+function frontmatterKeyCount(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return 0;
+  return countOf(match[1], /^[\w.-]+:/gm);
 }
 
 const fingerprintsMatch = (a, b) =>
   a.every((value, i) => {
     // Small drift in list/bullet/table/inline-code counts is tolerated; the
-    // code-fence, heading, and JSX counts must match exactly.
-    if (i === 0 || i === 2 || i === 5) return value === b[i];
+    // code-fence, heading, JSX, and frontmatter-key counts must match exactly.
+    if (i === 0 || i === 2 || i === 5 || i === 6) return value === b[i];
     return Math.abs(value - b[i]) <= 2;
   });
 
@@ -190,6 +200,9 @@ async function translateOnce(path, userPrompt) {
     model: MODEL,
     temperature: 0,
     stream: true,
+    // Long pages exceed provider default budgets (thinking models share the
+    // same budget); set it explicitly to avoid truncated fragments.
+    max_tokens: 16000,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: userPrompt },
@@ -207,7 +220,13 @@ async function translateOnce(path, userPrompt) {
   text = text.trim();
   if (/^```[^\n]*\n/.test(text)) text = text.replace(/^```[^\n]*\n/, "");
   if (/\n```$/.test(text)) text = text.replace(/\n```$/, "");
+  // 剥离部分模型会添加的前导行（如 "--- 翻译后的中文文本 ---"）。
+  if (/^---\s*翻译后的中文文本\s*---/.test(text)) {
+    text = text.replace(/^---\s*翻译后的中文文本\s*---\s*/, "").trim();
+  }
   if (!text) throw new Error("empty content from model");
+  // 弯引号会破坏 YAML frontmatter 解析（构建期 schema 报错），统一为直引号。
+  text = text.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
   return text;
 }
 
