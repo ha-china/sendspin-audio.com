@@ -66,7 +66,7 @@ Sendspin 名称和徽标是 Open Home Foundation 的商标。您可以声明您�
 
 ### 加入我们，共建开放音频的未来
 
-我们正在寻找有远见的制造商，在规范定稿之际，与我们一起在 Release Candidate 1 阶段率先采用这一激动人心的新标准。这是您直接与我们的团队交流、影响协议发展，并确保您的硬件准备好提供现代消费者所期待的真正开放的多感官体验的机会。
+We are looking for forward-thinking manufacturers to help us pioneer this exciting new standard during Release Candidate 2, as the spec is being finalized. This is your opportunity to engage directly with our team, influence the protocol's development, and ensure your hardware is ready to deliver the truly open, multisensory experience that modern consumers demand.
 
 <p><a href="mailto:sendspin@openhomefoundation.org" class="cta-button">联系我们</a></p>
 

@@ -55,7 +55,7 @@ Sendspin 是一种开放协议，用于在家庭中的各个设备之间同步�
 
 ## 协议的现状
 
-Sendspin 1.0 目前处于候选发布版 1（Release Candidate 1）阶段。该协议已冻结：从现在到正式发布之前，只会合入澄清说明和修正，任何行为上的变更都会开启一个新的候选发布版。您今天基于 RC1 构建的内容将与 1.0 兼容。[贡献章节](/build/guide/contributing/)介绍了发布流程，规范自身的[治理文档](https://github.com/Sendspin/spec/blob/main/GOVERNANCE.md)则是权威参考。
+Sendspin 1.0 is at Release Candidate 2. The protocol is frozen: between now and the final release only clarifications and corrections land, and a behavioural change would start a new release candidate. What you build against RC2 today will work with 1.0 unless a further release candidate is announced. The [contributing chapter](/build/guide/contributing/) explains the release process, and the specification's own [governance document](https://github.com/Sendspin/spec/blob/main/GOVERNANCE.md) is the reference.
 
 实现该协议是免费的。无需支付任何许可使用费，且规范附带了来自每位贡献者的专利许可。Sendspin 的名称和徽标是商标，在产品上使用它们需要经过合作伙伴计划。[许可与商标](/licensing/)页面包含详细信息。
 

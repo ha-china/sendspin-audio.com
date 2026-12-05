@@ -15,9 +15,9 @@ Sendspin 是 [Open Home Foundation](https://www.openhomefoundation.org) 的一�
 `main` 分支和候选发布版本（release candidate）属于草案（Draft）规范，而像 `1.0.0` 这样的正式版本则是携带完整专利承诺的已批准（Approved）规范。正式版本会至少提前 45 天公告，并且在最后一个候选发布版本与正式版本之间只会合并澄清性修改。
 
 <div class="callout callout--note">
-<p class="callout__title">RC1 对您意味着什么</p>
+<p class="callout__title">What RC2 means for you</p>
 
-候选发布版本 1（Release Candidate 1）是一个冻结的协议。您今天基于它构建的内容将与 1.0 兼容，因为此时只允许进行澄清性修改。请关注仓库以获取最终标签（tag）；它为您和合作伙伴项目提供了一个固定的版本，可在文档和测试报告中引用。
+Release Candidate 2 is a frozen protocol: only clarifications and corrections are still allowed, and a behavioural change would start a new release candidate. Watch the repository for the final tag; it gives you and the partner program a fixed version to name in documentation and test reports.
 
 </div>
 
