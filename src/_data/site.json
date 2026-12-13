@@ -7,11 +7,11 @@
       { "href": "https://www.home-assistant.io/connect/aux-2/", "label": "Connect AUX-2" }
     ],
     "build": [
-      { "href": "/build/", "label": "Build with Sendspin" },
-      { "href": "/build/manufacturers/", "label": "For hardware makers" },
-      { "href": "/build/guide/", "label": "Implementation guide" },
-      { "href": "/build/sdks/", "label": "SDKs & libraries" },
-      { "href": "/spec/", "label": "Spec" },
+      { "href": "/build/", "label": "用 Sendspin 构建" },
+      { "href": "/build/manufacturers/", "label": "面向硬件厂商" },
+      { "href": "/build/guide/", "label": "实施指南" },
+      { "href": "/build/sdks/", "label": "SDK 与库" },
+      { "href": "/spec/", "label": "规范" },
       { "href": "https://www.github.com/Sendspin", "label": "GitHub" }
     ],
     "community": [

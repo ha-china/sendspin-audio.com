@@ -1,6 +1,6 @@
 ---
 title: 配对与加密详解
-nav_title: Trust model
+nav_title: 信任模型
 description: Sendspin 如何加密每一个连接、配对在其之上增加了什么、每种配对方法各自防范什么，以及在安全签核之前需要持久化、速率限制并写入文档的内容。
 section: Security
 order: 40
@@ -95,4 +95,4 @@ Spec: [Rounds](/spec/#rounds), [Pairing Window](/spec/#pairing-window).
 
 ## 接下来去哪里查阅
 
-The recorded pairing and onboarding flows live in [What users expect from a server](/build/guide/server/ux/). The device-side choices, which methods to offer and how to show a code, are in [client pairing](/build/guide/client/pairing/). The normative text for everything above starts at [Pairing](/spec/#pairing) in the specification.
+已记录的配对与入门流程位于[用户对服务器的期望](/build/guide/server/ux/)。设备端的选择，即提供哪些方法以及如何显示配对码，位于[客户端配对](/build/guide/client/pairing/)。以上所有内容的规范性文本从规范中的[配对](/spec/#pairing)开始。

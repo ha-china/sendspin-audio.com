@@ -18,14 +18,14 @@ Sendspin 是 Apple AirPlay 和 Google Cast 的开放替代方案，提供额外�
     <span class="hub-card__go">阅读指南 {% include "icons/arrow.svg" %}</span>
   </a>
   <a class="hub-card" href="/build/sdks/">
-    <h3>SDKs &amp; libraries</h3>
-    <p>Official SDKs for C++, JavaScript and Python, from microcontrollers to servers, plus a reference CLI player.</p>
-    <span class="hub-card__go">Browse the SDKs {% include "icons/arrow.svg" %}</span>
+    <h3>SDK 与库</h3>
+    <p>面向 C++、JavaScript 和 Python 的官方 SDK，覆盖从微控制器到服务器的各类场景，另附一个参考 CLI 播放器。</p>
+    <span class="hub-card__go">浏览 SDK {% include "icons/arrow.svg" %}</span>
   </a>
   <a class="hub-card" href="/spec/">
-    <h3>Protocol specification</h3>
-    <p>The protocol itself, message by message: the handshake, stream negotiation, codecs, and the timing rules that keep rooms in sync.</p>
-    <span class="hub-card__go">Read the spec {% include "icons/arrow.svg" %}</span>
+    <h3>协议规范</h3>
+    <p>协议本身，逐条消息地讲解：握手、流协商、编解码器，以及让各房间保持同步的时序规则。</p>
+    <span class="hub-card__go">阅读规范 {% include "icons/arrow.svg" %}</span>
   </a>
 </div>
 

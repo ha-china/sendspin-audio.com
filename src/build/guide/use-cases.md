@@ -1,6 +1,6 @@
 ---
 title: 典型使用案例
-nav_title: Use cases
+nav_title: 使用案例
 description: Sendspin 在常见产品中的形态：音箱、流媒体播放器、显示屏、控制器、灯具、机顶盒、输入桥接器、应用和软件播放器。
 order: 13
 ---
@@ -35,7 +35,7 @@ order: 13
     <p><strong>角色：</strong>元数据、封面图（artwork）、控制器；用于主题配色的颜色（color）；带音箱时还可作为播放器。</p>
     <ul>
       <li>按你实际渲染的像素尺寸请求封面图；服务器会替你完成缩放。用第二个通道获取模糊背景。</li>
-      <li>定时元数据让你能在曲目切换之前就显示“接下来播放”。</li>
+      <li>定时元数据让你能在曲目切换之前就显示"接下来播放"。</li>
       <li>配对：在显示屏上显示动态码或二维码。</li>
       <li>控制器作用于显示屏所在的组。要为用户提供切换组的方式。</li>
       <li>基于 Web 的面板可从 <a href="https://github.com/Sendspin/sendspin-js">sendspin-js</a> 入手，嵌入式显示屏则使用 sendspin-cpp。</li>
@@ -74,11 +74,11 @@ order: 13
     <h3>黑胶唱机、AUX 或蓝牙桥接器</h3>
     <p><strong>角色：</strong>音源。</p>
     <ul>
-      <li>The device captures, timestamps and sends audio. The server resamples and mixes.</li>
-      <li>Report in <code>signal</code> whether the input has audio, so the server can start the room when the needle drops and stop it when the record ends. See <a href="/build/guide/client/source/">building a source</a>.</li>
-      <li>Timestamp from the time filter including drift, not offset alone, or the stream wanders over an evening.</li>
-      <li>After a network stall, drop the backlog and resume from live capture instead of bursting old audio.</li>
-      <li>A source always requires explicit operator approval on the server, and devices with a microphone should ship with unpaired access off.</li>
+      <li>设备负责采集音频、打上时间戳并发送。服务器负责重采样和混音。</li>
+      <li>在 <code>signal</code> 中报告输入是否有音频，这样服务器就能在唱针落下时启动房间播放，并在唱片结束时停止。参见<a href="/build/guide/client/source/">构建音源</a>。</li>
+      <li>时间戳应来自包含漂移的时间滤波器，而不是仅来自偏移量，否则整个晚上的流会逐渐漂移。</li>
+      <li>网络卡顿之后，丢弃积压的数据并从实时采集处恢复，而不是把旧音频一股脑地突发发送出去。</li>
+      <li>音源始终需要服务器上的操作者明确批准，带麦克风的设备出厂时应关闭未配对访问。</li>
     </ul>
   </div>
   <div class="hub-card">
@@ -107,7 +107,7 @@ order: 13
       <li>Music Assistant、手机应用和机顶盒可以同时作为服务器。服务器发起的连接让这一切无需配置即可实现。</li>
       <li>一个客户端只持有一条播放连接。开始播放的服务器会接管这条连接；失去连接的服务器会收到 <code>another_server</code>，继续把设备显示为可用，并且不会陷入循环重连。</li>
       <li>每台服务器分别进行配对。客户端至少要存储五条配对记录。</li>
-      <li>在你的服务器界面中，把这种交接显示为“正在从别处播放”。</li>
+      <li>在你的服务器界面中，把这种交接显示为"正在从别处播放"。</li>
     </ul>
   </div>
 </div>

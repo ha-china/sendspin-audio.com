@@ -1,60 +1,60 @@
 ---
-title: Building a source
-nav_title: Source
-description: How a source client reports whether it has audio to offer; detecting audio on an input, what each kind of source checks, combining a button with detection, what a button and its light do while the server decides, and declining a start.
+title: 构建源
+nav_title: 源
+description: 源客户端如何报告它是否有音频可提供；检测输入上的音频、各类源分别检查什么、将按钮与检测结合、服务器决策期间按钮及其指示灯的行为，以及拒绝启动。
 order: 23
 ---
 
-A source tells the server whether it has audio to offer through `signal` in its source state, `present` or `absent`. The server decides whether to stream it: `signal` is a hint, and only a `start` from the server opens a stream. This chapter covers how a source sets `signal` and when it declines a `start`. The server side is in [step 9 of the server guide](/build/guide/server/#9-sources).
+源通过其源状态中的 `signal`（`present` 或 `absent`）告诉服务器它是否有音频可提供。服务器决定是否对其进行流式传输：`signal` 只是一个提示，只有来自服务器的 `start` 才会打开流。本章介绍源如何设置 `signal`，以及何时拒绝 `start`。服务器端的内容见[服务器指南的第 9 步](/build/guide/server/#9-sources)。
 
-Every source reports `signal`. Set it from what the user does, such as a button or a sharing toggle, from audio detected on the input, or from both. A source that cannot tell reports `absent`, so a server that follows `signal` does not start it on its own. Send `signal` when the source role becomes active, on every change, and in the update that reports `available: true` again, since the server only counts a `signal` it receives.
+每个源都会报告 `signal`。根据用户的操作（例如按钮或共享开关）、在输入上检测到的音频，或两者兼有来设置它。无法判断的源报告 `absent`，因此遵循 `signal` 的服务器不会自行启动它。在源角色变为活动时、每次变化时，以及在再次报告 `available: true` 的更新中发送 `signal`，因为服务器只会计入它收到的 `signal`。
 
-Spec: [`client/state` source object](/spec/#client--server-clientstate-source-object), [Default streaming behavior](/spec/#default-streaming-behavior).
+规范：[`client/state` 源对象](/spec/#client--server-clientstate-source-object)、[默认流式传输行为](/spec/#default-streaming-behavior)。
 
-## Detect audio on the input
+## 检测输入上的音频
 
-Detect audio on an input fed by another device through an audio-only connection, such as an analog line-in or a turntable preamp. The other device has no way to tell you it is playing, so the input audio is all you have.
+检测由另一台设备通过纯音频连接馈入的输入上的音频，例如模拟线路输入或唱机前置放大器。另一台设备无法告诉你它正在播放，因此输入音频就是你所能依据的全部信息。
 
-Measure the RMS level of each capture buffer against a threshold. Report `present` once the level has stayed at or above the threshold for 100 ms, and `absent` once it has stayed below for 2 seconds. Set the threshold a little above the input's noise floor, measured on your hardware with the input connected and nothing playing. The [sendspin-cpp source example](https://github.com/Sendspin/sendspin-cpp/tree/main/examples/source_client) uses these hold times, and its README runs it with a threshold of -50 dBFS. Use your own values or a better algorithm if you have one: the specification leaves the values and the algorithm open, and no conformance test checks them.
+将每个采集缓冲区的 RMS 电平与阈值进行比较。当电平在 100 ms 内持续达到或高于阈值时报告 `present`，当电平在 2 秒内持续低于阈值时报告 `absent`。将阈值设置得略高于输入的噪声底，在你的硬件上连接输入且不播放任何内容时测量。 [sendspin-cpp 源示例](https://github.com/Sendspin/sendspin-cpp/tree/main/examples/source_client)使用这些保持时间，其 README 以 -50 dBFS 的阈值运行它。如果你有自己的值或更好的算法，请使用它们：规范对值和算法不作规定，也没有一致性测试检查它们。
 
-The hold times also apply after boot. The server treats the first `signal` it receives after activation as a change, so start detection from `absent` and require the same 100 ms above the threshold before you report `present`. A pop at power-on then cannot start the room. In sendspin-cpp, `signal` is `absent` until you call `set_signal()`.
+保持时间在启动后同样适用。服务器将激活后收到的第一个 `signal` 视为一次变化，因此从 `absent` 开始检测，并要求在报告 `present` 之前同样在阈值以上保持 100 ms。这样开机时的爆音就无法启动房间。在 sendspin-cpp 中，在你调用 `set_signal()` 之前，`signal` 为 `absent`。
 
-## What each kind of source checks
+## 各类源分别检查什么
 
-- Analog line-in, turntable preamp: level detection as above.
-- Bluetooth receiver: the playback state the phone reports. Some phones keep the audio stream open for a while after pause, so also require samples that are not silent.
-- Desktop app: `present` while sharing is on and the operating system reports audio playing.
-- HDMI ARC, S/PDIF: input lock plus a check for samples that are not silent. A TV keeps the link locked while it is on, also when it sends silence, so lock alone says nothing.
-- Microphone: only a user action, such as a button. Avoid level detection on a microphone, since that keeps it listening and its in-use light on all the time.
+- 模拟线路输入、唱机前置放大器：如上所述的电平检测。
+- 蓝牙接收器：手机报告的播放状态。有些手机在暂停后会保持音频流打开一段时间，因此还要要求样本不是静音。
+- 桌面应用：共享开启且操作系统报告正在播放音频时为 `present`。
+- HDMI ARC、S/PDIF：输入锁定加上对非静音样本的检查。电视在开机时会保持链路锁定，即使它发送静音时也是如此，因此仅凭锁定说明不了什么。
+- 麦克风：仅由用户操作触发，例如按钮。避免在麦克风上进行电平检测，因为那会使它一直处于监听状态，其使用中指示灯也会一直亮着。
 
-Apply hold times to every check of the samples, not only on a line-in. A short sound, such as a notification or a TV menu click, should not turn `signal` to `present`: where such sounds share the stream with music, wait longer than they last before reporting `present`.
+对样本的每一项检查都应用保持时间，而不仅仅是在线路输入上。短暂的声音，例如通知或电视菜单点击声，不应将 `signal` 变为 `present`：当这类声音与音乐共享同一流时，在报告 `present` 之前等待的时间要长于它们的持续时间。
 
-## Combine inputs into one state
+## 将多个输入合并为一个状态
 
-When more than one thing sets `signal`, such as a button and detection, combine them into the one value the source reports:
+当有多个因素设置 `signal` 时，例如按钮和检测，将它们合并为源所报告的那一个值：
 
-- Both must agree: a desktop app reports `present` only while sharing is on and audio plays.
-- Either one is enough: a line-in box with a button reports `present` after a press or while detection hears audio.
+- 两者都必须一致：桌面应用仅在共享开启且音频播放时报告 `present`。
+- 任一即可：带按钮的线路输入盒在按下后或检测听到音频时报告 `present`。
 
-## A button and its light
+## 按钮及其指示灯
 
-A source with a button has two things to show: that it offers audio, and that it streams. With a single light, a momentary button works like this:
+带按钮的源有两件事需要显示：它提供音频，以及它正在流式传输。使用单个指示灯时，瞬时按钮的工作方式如下：
 
-1. Idle: report `absent`, light off.
-2. The user presses the button: report `present`, blink the light while the server decides.
-3. The server sends `start`: open the stream, light solid. Keep reporting `present`, since a change to `absent` is a hint to stop.
-4. The user presses again: report `absent`, end the stream if it is open, light off.
-5. The server ends the stream, with `stop` or by removing the source role or `playback`: end the stream, go back to `absent` and turn the light off, so one press asks again. After a `stop` with `unsupported_format`, still end the stream, but leave `signal` as it is and blink the light: the server may send `start` again, and you then open the stream in a format every server accepts, or decline it if you cannot (see [Decline a start](#decline-a-start)).
-6. No `start` arrives after a while: go back to `absent` and turn the light off, optionally after an error flash. How long to wait is your choice, but allow a few seconds, since a server may hold a change for a moment before it acts.
+1. 空闲：报告 `absent`，指示灯熄灭。
+2. 用户按下按钮：报告 `present`，在服务器决策期间闪烁指示灯。
+3. 服务器发送 `start`：打开流，指示灯常亮。继续报告 `present`，因为变为 `absent` 是停止的提示。
+4. 用户再次按下：报告 `absent`，如果流已打开则结束它，指示灯熄灭。
+5. 服务器结束流，通过 `stop` 或移除源角色或 `playback`：结束流，回到 `absent` 并关闭指示灯，这样再按一次就会再次请求。在带有 `unsupported_format` 的 `stop` 之后，仍然结束流，但保持 `signal` 不变并闪烁指示灯：服务器可能会再次发送 `start`，然后你以每个服务器都接受的格式打开流，或者如果你无法做到则拒绝它（见[拒绝启动](#decline-a-start)）。
+6. 一段时间后没有 `start` 到达：回到 `absent` 并关闭指示灯，可选地先闪烁错误提示。等待多久由你决定，但要留出几秒钟，因为服务器可能会在采取行动前暂缓一次变化。
 
-A `start` can also arrive while idle, when the user starts the source from the server. Open the stream and turn the light solid, without changing `signal`. A press then ends the stream as in step 4. A source that streams only after a press declines such a `start` instead (see [Decline a start](#decline-a-start)).
+当用户从服务器启动源时，`start` 也可能在空闲时到达。打开流并将指示灯设为常亮，而不改变 `signal`。此时按下按钮会如第 4 步那样结束流。仅在按下后才进行流式传输的源则会拒绝这样的 `start`（见[拒绝启动](#decline-a-start)）。
 
-A sharing toggle, as in a desktop app, is a setting the user leaves on. It stays on in steps 5 and 6. On a box where detection also sets `signal`, steps 4 to 6 reset only the button's part, and the box keeps reporting `present` while detection hears audio. A press then changes nothing the server sees, so after the server stopped such a box, the user starts it again from the server.
+共享开关，如桌面应用中的那样，是用户保持开启的设置。它在第 5 步和第 6 步中保持开启。在检测也会设置 `signal` 的盒子上，第 4 步到第 6 步只重置按钮的部分，而盒子在检测听到音频时继续报告 `present`。此时按下按钮不会改变服务器所看到的任何内容，因此在服务器停止这样的盒子后，用户需从服务器再次启动它。
 
-## Decline a start
+## 拒绝启动
 
-Decline a `start` when the user has said no: sharing is off, the microphone is muted, or the user denied a permission prompt. Also decline one after the server stopped you with `unsupported_format`, if you cannot produce a format every server accepts: `flac` or `pcm` at 16 or 24 bits, 1 or 2 channels, and 16000, 44100 or 48000 Hz. Send `client-stream/end` without opening a stream. Do not open a stream and send silence instead, since the server then plays a source that has nothing to offer. For the same reason, when the user mutes or turns sharing off while the stream runs, end it with `client-stream/end` and report `absent`.
+当用户已表示拒绝时拒绝 `start`：共享已关闭、麦克风已静音，或用户拒绝了权限提示。如果服务器以 `unsupported_format` 停止了你，而你又无法生成每个服务器都接受的格式，也要拒绝：`flac` 或 `pcm`，16 或 24 位，1 或 2 声道，以及 16000、44100 或 48000 Hz。发送 `client-stream/end` 而不打开流。不要打开流并发送静音来代替，因为那样服务器会播放一个没有任何内容可提供的源。出于同样的原因，当用户在流运行期间静音或关闭共享时，用 `client-stream/end` 结束它并报告 `absent`。
 
-An `absent` signal alone is no reason to decline: a server may send `start` without a change to `present` when the user started the source by hand, for example to play a record that detection missed. A source may still choose to stream only while a press on the device asks for it and decline every other `start`, such as a microphone that should open only when someone presses its button.
+仅凭 `absent` 信号并不是拒绝的理由：当用户手动启动源时，例如播放检测遗漏的唱片，服务器可能会在不将 `signal` 变为 `present` 的情况下发送 `start`。源仍然可以选择仅在设备上的按下请求时才进行流式传输，并拒绝所有其他 `start`，例如麦克风应仅在有人按下其按钮时才打开。
 
-Spec: [Source command semantics](/spec/#source-command-semantics), [`client-stream/end`](/spec/#client--server-client-streamend).
+规范：[源命令语义](/spec/#source-command-semantics)、[`client-stream/end`](/spec/#client--server-client-streamend)。

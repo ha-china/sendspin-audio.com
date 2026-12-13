@@ -15,9 +15,9 @@ Sendspin 是 [Open Home Foundation](https://www.openhomefoundation.org) 的一�
 `main` 分支和候选发布版本（release candidate）属于草案（Draft）规范，而像 `1.0.0` 这样的正式版本则是携带完整专利承诺的已批准（Approved）规范。正式版本会至少提前 45 天公告，并且在最后一个候选发布版本与正式版本之间只会合并澄清性修改。
 
 <div class="callout callout--note">
-<p class="callout__title">What RC2 means for you</p>
+<p class="callout__title">RC2 对您意味着什么</p>
 
-Release Candidate 2 is a frozen protocol: only clarifications and corrections are still allowed, and a behavioural change would start a new release candidate. Watch the repository for the final tag; it gives you and the partner program a fixed version to name in documentation and test reports.
+候选发布版本 2（Release Candidate 2）是一个冻结的协议：只允许澄清和更正，任何行为上的变更都会开启一个新的候选发布版本。请关注仓库以获取最终标签；它为您和合作伙伴计划提供了一个固定版本，可用于在文档和测试报告中引用。
 
 </div>
 
@@ -43,7 +43,7 @@ Pull request 模板中只有一个复选框：为该贡献接受[贡献者许可
 
 本项目接受经过实践检验的变更。如果您想要新的消息、字段或角色，请先制作原型，通常是在 Music Assistant 和一个客户端中实现，并带着您的经验而来：您构建了什么、哪些可行、以及规范需要说明什么。没有实现支撑的提案会被讨论，但很少会被合并。
 
-Use [application-specific roles](/spec/#application-specific-roles), which start with an underscore and carry an explicit version. Use `_wip_<role>@v1` for a draft meant to become part of the specification, and `_vendorname_<role>@v1` for something specific to your products. Servers ignore roles they do not implement, so a draft role can ship in a product and be refined in the open.
+请使用[应用特定角色](/spec/#application-specific-roles)，它们以下划线开头并带有明确的版本。对于旨在成为规范一部分的草案，请使用 `_wip_<role>@v1`；对于特定于您产品的角色，请使用 `_vendorname_<role>@v1`。服务器会忽略它们未实现的角色，因此草案角色可以在产品中发布，并在开放环境中不断完善。
 
 协议规则应放入规范中，实现建议应放入本指南中。读起来像教程的规范 pull request 会被要求移到这里，而开始定义行为的指南章节则会被要求改为指向规范。
 
@@ -51,7 +51,7 @@ Use [application-specific roles](/spec/#application-specific-roles), which start
 
 ## 面向实现者的角色版本控制
 
-Role versions are how the protocol gains features without breaking what already ships. Follow [Role Versioning](/spec/#role-versioning) and [Protocol evolution](/spec/#protocol-evolution):
+角色版本（Role version）是协议在不破坏已发布内容的前提下获得新功能的方式。请遵循[角色版本控制](/spec/#role-versioning)和[协议演进](/spec/#protocol-evolution)：
 
 - **客户端会列出它支持的每个版本**，按优先级从高到低排列：`["player@v2", "player@v1"]`。服务器激活它实现的第一个版本，绝不会激活客户端未列出的版本。
 - **服务器会实现其所声明规范中每个角色的每个版本**，并将对未知角色或版本的请求作为需要更新的信号加以跟踪。

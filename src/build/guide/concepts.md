@@ -5,7 +5,7 @@ order: 11
 mermaid: true
 ---
 
-This chapter introduces clients, servers and the connections between them. Each section ends with a link to the part of the [specification](/spec/) that defines it.
+本章介绍客户端、服务器以及它们之间的连接。每一节末尾都会链接到[规范](/spec/)中定义该部分内容的章节。
 
 ## 客户端与服务器
 

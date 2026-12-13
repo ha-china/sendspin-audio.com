@@ -8,9 +8,9 @@ Sendspin 是免费且开放的，并将永远如此：任何人都可以实现�
 
 ## 协议规范
 
-The [Sendspin specification](/spec/) is published under the <a href="https://github.com/Sendspin/spec/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Community Specification License 1.0</a>. The license includes a royalty-free patent license from every contributor for implementations within the specification's <a href="https://github.com/Sendspin/spec/blob/main/SCOPE.md" target="_blank" rel="noopener noreferrer">scope</a>, so you can build Sendspin into your product without paying anyone or asking for permission.
+[Sendspin 规范](/spec/) 依据 <a href="https://github.com/Sendspin/spec/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">社区规范许可 1.0</a> 发布。该许可包含每位贡献者授予的免版税专利许可，适用于规范<a href="https://github.com/Sendspin/spec/blob/main/SCOPE.md" target="_blank" rel="noopener noreferrer">范围</a>内的实现，因此您可以将 Sendspin 构建到您的产品中，而无需向任何人付费或请求许可。
 
-对规范的贡献依据 <a href="https://github.com/Sendspin/spec/blob/main/CONTRIBUTOR-LICENSE-AGREEMENT.md" target="_blank" rel="noopener noreferrer">贡献者许可协议</a> 接受。规范按“原样”提供，不附带任何保证；完整的免责声明请参见许可协议。
+对规范的贡献依据 <a href="https://github.com/Sendspin/spec/blob/main/CONTRIBUTOR-LICENSE-AGREEMENT.md" target="_blank" rel="noopener noreferrer">贡献者许可协议</a> 接受。规范按"原样"提供，不附带任何保证；完整的免责声明请参见许可协议。
 
 ## SDK 与参考实现
 
@@ -25,12 +25,12 @@ Sendspin 名称和 Sendspin 徽标是 Open Home Foundation 的商标。规范许
 - 以纯文本形式客观陈述某产品实现了 Sendspin 协议或与 Sendspin 兼容，且不得暗示获得背书或认证；
 - 在文档、源代码和讨论中按名称提及该协议；
 - 使用规范定义的标识符，例如 mDNS 服务类型 `_sendspin._tcp` 和 `_sendspin-server._tcp`；
-- 在项目名称中的描述性位置使用该名称，例如“Foo for Sendspin”或“Sendspin-compatible Foo”。
+- 在项目名称中的描述性位置使用该名称，例如"Foo for Sendspin"或"Sendspin-compatible Foo"。
 
 以下情况需要获得许可：
 
 - 在出售的产品上，或在此类产品的营销中，使用 Sendspin 名称或徽标；
-- 将 Sendspin 用作项目自身的名称，例如“Sendspin Player”或“Sendspin for Windows”，因为这会将其呈现为该协议自身的软件，无论该项目是否开源。
+- 将 Sendspin 用作项目自身的名称，例如"Sendspin Player"或"Sendspin for Windows"，因为这会将其呈现为该协议自身的软件，无论该项目是否开源。
 
 许可通过正在筹备中的 Sendspin 合作伙伴计划授予。制造商可以让其实现接受测试和认证，随后即可使用认证标志、徽标以及本网站上的列表。请参见[合作伙伴页面](/build/manufacturers/)和完整的<a href="https://github.com/Sendspin/spec/blob/main/TRADEMARKS.md" target="_blank" rel="noopener noreferrer">商标政策</a>。
 

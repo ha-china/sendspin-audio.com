@@ -1,11 +1,11 @@
 ---
 title: Sendspin 实现指南
-nav_title: Welcome
+nav_title: 欢迎
 description: 将 Sendspin 构建到产品或应用中的手册；它面向哪些人、客户端和服务器分别是什么，以及从哪里开始。
 order: 10
 ---
 
-Sendspin is an open protocol for playing music in sync across the devices in a home: speakers, amplifiers, screens, lights and the apps that control them. The [protocol specification](/spec/) defines exactly what goes over the wire. This guide covers the components you need, the user experience, and the implementation choices the protocol leaves to you.
+Sendspin 是一种开放协议，用于在家庭中的各设备之间同步播放音乐：扬声器、功放、屏幕、灯具以及控制它们的应用。[协议规范](/spec/)精确定义了在网络上传输的内容。本指南涵盖您需要的组件、用户体验，以及协议留给您自行决定的实现选择。
 
 本指南不是规范性文件。当它重述某条规则时，规范才是权威，正文中会链接到相应规范。当它给出建议时，那些建议来自编写规范并交付了首批实现的人们。
 
@@ -55,7 +55,7 @@ Sendspin is an open protocol for playing music in sync across the devices in a h
 
 ## 协议的现状
 
-Sendspin 1.0 is at Release Candidate 2. The protocol is frozen: between now and the final release only clarifications and corrections land, and a behavioural change would start a new release candidate. What you build against RC2 today will work with 1.0 unless a further release candidate is announced. The [contributing chapter](/build/guide/contributing/) explains the release process, and the specification's own [governance document](https://github.com/Sendspin/spec/blob/main/GOVERNANCE.md) is the reference.
+Sendspin 1.0 目前处于候选发布版本 2（Release Candidate 2）。协议已冻结：从现在到最终发布之间，只会加入澄清和更正，任何行为上的变更都会开启一个新的候选发布版本。除非宣布进一步的候选发布版本，否则您今天基于 RC2 构建的内容将可与 1.0 配合使用。[贡献章节](/build/guide/contributing/)解释了发布流程，规范自身的[治理文档](https://github.com/Sendspin/spec/blob/main/GOVERNANCE.md)则是参考依据。
 
 实现该协议是免费的。无需支付任何许可使用费，且规范附带了来自每位贡献者的专利许可。Sendspin 的名称和徽标是商标，在产品上使用它们需要经过合作伙伴计划。[许可与商标](/licensing/)页面包含详细信息。
 

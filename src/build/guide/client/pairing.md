@@ -75,7 +75,7 @@ Spec: [Rounds](/spec/#rounds), [`client/pair-pending`](/spec/#client--server-cli
 
 静态代码是每台设备专属的随机八位数字，绝不使用共享的默认值，并印在标签上。每次尝试都要等待配对窗口开启，而窗口由一个刻意的动作开启：按下按钮、按下针孔、组合按键或断电重启模式。窗口持续约五分钟，并在五次失败尝试或一次完成的配对后提前关闭。等待该动作期间发送 `client/pair-pending`，窗口开启后发送 `client/pair-init`。
 
-当窗口因失败而关闭时，不要点亮常亮的“锁定”LED。让锁定状态安静且可恢复：下一次动作即可开启新窗口。
+当窗口因失败而关闭时，不要点亮常亮的"锁定"LED。让锁定状态安静且可恢复：下一次动作即可开启新窗口。
 
 Spec: [Static Pairing Code Flow](/spec/#static-pairing-code-flow), [Pairing Window](/spec/#pairing-window).
 
@@ -87,7 +87,7 @@ Spec: [`pair/abort`](/spec/#client--server-pairabort).
 
 ## 安全与法规说明
 
-Unpaired and static-code sessions are exposed to a man in the middle during setup only. Once pairing completes, every later connection is authenticated by the long-term PSK and the Noise handshake. The round limit and the gesture gating give a test lab a specification section to point at for ETSI EN 303 645 provision 5.1-5 and EN 18031-1 AUM-6; cite [Rounds](/spec/#rounds) and [Pairing Window](/spec/#pairing-window) in your compliance file.
+未配对会话和静态代码会话仅在设置阶段会暴露于中间人攻击。配对完成后，之后的所有连接都由长期 PSK 和 Noise 握手进行身份验证。轮次上限和动作门控为测试实验室提供了一个规范章节，可用于对应 ETSI EN 303 645 第 5.1-5 条和 EN 18031-1 AUM-6；请在你的合规文件中引用 [Rounds](/spec/#rounds) 和 [Pairing Window](/spec/#pairing-window)。
 
 Spec: [Unpaired Access](/spec/#unpaired-access), [Encryption](/spec/#encryption).
 

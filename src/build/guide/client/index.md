@@ -5,7 +5,7 @@ description: 按您将要执行的顺序介绍构建 Sendspin 客户端的工作
 order: 20
 ---
 
-Build a client in the following order. Each step links to the relevant [specification](/spec/) rules and SDK hooks. See the [pairing chapter](/build/guide/client/pairing/) and the [roles chapter](/build/guide/roles/) for details, and the [source chapter](/build/guide/client/source/) if your device captures audio.
+按以下顺序构建客户端。每个步骤都会链接到相关的[规范](/spec/)规则和 SDK 钩子。详情请参阅[配对章节](/build/guide/client/pairing/)和[角色章节](/build/guide/roles/)，如果您的设备需要采集音频，请参阅[音源章节](/build/guide/client/source/)。
 
 ## 1. 选择 SDK
 

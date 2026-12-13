@@ -122,16 +122,16 @@ Sendspin：全屋音频，无需锁定。
         </button>
         <div class="nav__links" id="nav-menu">
           {% if page.url == "/" %}
-          <a class="nav__link" href="#whole-room">The experience</a>
-          <a class="nav__link" href="#live-demo">Live demo</a>
+          <a class="nav__link" href="#whole-room">体验</a>
+          <a class="nav__link" href="#live-demo">在线演示</a>
           {% elsif in_build %}
-          <a class="nav__link {% if page.url == '/build/manufacturers/' %}is-active{% endif %}" href="/build/manufacturers/">Why Sendspin</a>
-          <a class="nav__link {% if page.url contains '/build/guide/' %}is-active{% endif %}" href="/build/guide/">How to build</a>
+          <a class="nav__link {% if page.url == '/build/manufacturers/' %}is-active{% endif %}" href="/build/manufacturers/">为什么选择 Sendspin</a>
+          <a class="nav__link {% if page.url contains '/build/guide/' %}is-active{% endif %}" href="/build/guide/">如何构建</a>
           <a class="nav__link {% if page.url == '/build/sdks/' %}is-active{% endif %}" href="/build/sdks/">SDKs</a>
-          <a class="nav__link {% if page.url contains '/spec/' %}is-active{% endif %}" href="/spec/">Spec</a>
+          <a class="nav__link {% if page.url contains '/spec/' %}is-active{% endif %}" href="/spec/">规范</a>
           {% endif %}
           {% unless in_build %}
-          <a class="nav__cta" href="/build/">Build with Sendspin</a>
+          <a class="nav__cta" href="/build/">用 Sendspin 构建</a>
           {% endunless %}
         </div>
       </div>
