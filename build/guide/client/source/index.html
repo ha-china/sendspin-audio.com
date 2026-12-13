@@ -1,0 +1,442 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link href="/sendspin/style.css" rel="stylesheet" />
+    
+    
+    <link href="/sendspin/guide.css?v=20261002" rel="stylesheet" />
+    
+    
+    <title>构建源 – Sendspin</title>
+    <link rel="icon" href="/sendspin/images/sendspin-favicon.svg?v=20260916" type="image/svg+xml" />
+    <link rel="icon" href="/sendspin/images/sendspin-favicon.png?v=20260916" type="image/png" sizes="192x192" />
+    <meta name="description" content="源客户端如何报告它是否有音频可提供；检测输入上的音频、各类源分别检查什么、将按钮与检测结合、服务器决策期间按钮及其指示灯的行为，以及拒绝启动。" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <meta property="og:title" content="构建源 – Sendspin" />
+    <meta property="og:site_name" content="Sendspin" />
+    <meta
+      property="og:url"
+      content="https://www.sendspin-audio.com/build/guide/client/source/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="源客户端如何报告它是否有音频可提供；检测输入上的音频、各类源分别检查什么、将按钮与检测结合、服务器决策期间按钮及其指示灯的行为，以及拒绝启动。" />
+    <meta
+      property="og:image"
+      content="https://www.sendspin-audio.com/images/social2.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sendspin logo — Whole-home audio, without the lock-in." />
+    <meta name="twitter:image:alt" content="Sendspin logo — Whole-home audio, without the lock-in." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="构建源 – Sendspin" />
+    <meta name="twitter:description" content="源客户端如何报告它是否有音频可提供；检测输入上的音频、各类源分别检查什么、将按钮与检测结合、服务器决策期间按钮及其指示灯的行为，以及拒绝启动。" />
+    <meta
+      name="twitter:image"
+      content="https://www.sendspin-audio.com/images/social2.png"
+    />
+    <script async src="https://plausible.openhomefoundation.org/js/pa-obCWzmtDxu9-S0vPtBpJu.js"></script>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js?id=3MhQABjxy4RZQ6Ig&ck=3MhQABjxy4RZQ6Ig"></script>
+    <script>
+      (function () {
+        // Fetched once per build by script/fetch-allowed-referrers.js. Visitors arriving
+        // from their own Home Assistant or ESPHome instance send that private URL as the
+        // referrer, so anything not on this list is replaced before Plausible sees it.
+        var allowedReferrers = [];
+
+        window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) };
+        window.plausible.init = window.plausible.init || function (i) { window.plausible.o = i || {} };
+
+        window.plausible.init({
+          transformRequest: function (payload) {
+            var ref = payload.r;
+            if (!ref) return payload;
+
+            var host = "";
+            try {
+              host = new URL(ref).hostname.replace(/\.$/, "");
+            } catch (e) {
+              // Unparseable referrer: falls through and gets replaced.
+            }
+
+            for (var i = 0; i < allowedReferrers.length; i++) {
+              var d = allowedReferrers[i];
+              if (host === d || (host.length > d.length && host.slice(-(d.length + 1)) === "." + d)) {
+                return payload;
+              }
+            }
+
+            // One aggregate bucket so we can see how much we filter without learning
+            // anything about individual visitors. .invalid is reserved by RFC 2606 and
+            // can never collide with a real domain.
+            payload.r = "https://unlisted.invalid/";
+            return payload;
+          },
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <aside class="banner" aria-label="Announcement">
+      <div class="container banner__inner">
+        <span>Meet the Sendspin team at CES</span>
+        <a class="banner__cta" href="mailto:sendspin@openhomefoundation.org">Set up a meeting</a>
+      </div>
+    </aside>
+    <nav class="nav nav--build">
+      <div class="container nav__inner">
+        <div class="nav__brand">
+          <a href="/sendspin/" class="nav__logo" aria-label="Sendspin home">
+  <img class="nav__logo-image" src="/sendspin/images/sendspin-lockup.svg" width="148" height="35" alt="" />
+</a>
+
+          
+          <span class="nav__crumb-sep" aria-hidden="true">/</span>
+          <a class="nav__crumb" href="/sendspin/build/">构建</a>
+          
+        </div>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-label="切换菜单"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+        <div class="nav__links" id="nav-menu">
+          
+          <a class="nav__link " href="/sendspin/build/manufacturers/">为什么选择 Sendspin</a>
+          <a class="nav__link is-active" href="/sendspin/build/guide/">如何构建</a>
+          <a class="nav__link " href="/sendspin/build/sdks/">SDKs</a>
+          <a class="nav__link " href="/sendspin/spec/">规范</a>
+          
+          
+        </div>
+      </div>
+    </nav>
+    <script>
+      (function () {
+        var nav = document.querySelector(".nav");
+        if (!nav) return;
+        var toggle = nav.querySelector(".nav__toggle");
+        var links = nav.querySelector(".nav__links");
+        function close() {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+        toggle.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        links.addEventListener("click", function (e) {
+          if (e.target.tagName === "A") close();
+        });
+        document.addEventListener("click", function (e) {
+          if (!nav.contains(e.target) && nav.classList.contains("is-open")) close();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("is-open")) close();
+        });
+      })();
+    </script>
+
+    
+    
+
+
+
+<main class="page-content guide">
+  <div class="container guide__shell">
+    <details class="guide__drawer" open>
+      <summary class="guide__drawer-summary">指南目录</summary>
+      <nav class="guide__nav" aria-label="实施指南章节">
+        
+        
+        <ul class="guide__nav-list">
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/">欢迎</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/concepts/">Sendspin 的工作原理</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/roles/">角色</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/use-cases/">使用案例</a>
+            
+          </li>
+          
+        </ul>
+        
+        <p class="eyebrow guide__nav-section">Building a client</p>
+        <ul class="guide__nav-list">
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/client/">Client step by step</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/client/pairing/">Pairing</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/esphome/">ESPHome</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link is-active" href="/sendspin/build/guide/client/source/" aria-current="page">源</a>
+            
+            <ul class="guide__nav-sub">
+              <li><a href="#-1">各类源分别检查什么</a></li><li><a href="#-2">将多个输入合并为一个状态</a></li><li><a href="#-3">按钮及其指示灯</a></li><li><a href="#-4">拒绝启动</a></li>
+            </ul>
+            
+          </li>
+          
+        </ul>
+        
+        <p class="eyebrow guide__nav-section">Building a server</p>
+        <ul class="guide__nav-list">
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/server/">Server step by step</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/server/ux/">服务器用户体验</a>
+            
+          </li>
+          
+        </ul>
+        
+        <p class="eyebrow guide__nav-section">Security</p>
+        <ul class="guide__nav-list">
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/pairing-and-encryption/">信任模型</a>
+            
+          </li>
+          
+        </ul>
+        
+        <p class="eyebrow guide__nav-section">Ship it</p>
+        <ul class="guide__nav-list">
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/testing/">Testing & certification</a>
+            
+          </li>
+          
+          
+          
+          <li>
+            <a class="guide__nav-link" href="/sendspin/build/guide/contributing/">Contributing</a>
+            
+          </li>
+          
+        </ul>
+        
+        <p class="eyebrow guide__nav-section">更多</p>
+        <ul class="guide__nav-list">
+          <li><a class="guide__nav-link" href="/sendspin/build/sdks/">SDK 与工具</a></li>
+          <li><a class="guide__nav-link" href="/sendspin/spec/">协议规范</a></li>
+          <li><a class="guide__nav-link" href="/sendspin/licensing/">许可与商标</a></li>
+          <li><a class="guide__nav-link" href="/sendspin/build/guide/all/">单页 / PDF</a></li>
+        </ul>
+      </nav>
+    </details>
+    <script>
+  // A closed <details> cannot be opened from CSS, so keep the drawer open on
+  // wide screens and collapsed on narrow ones, also across resizes.
+  (function () {
+    var drawer = document.querySelector(".guide__drawer");
+    var narrow = window.matchMedia("(max-width: 900px)");
+    function sync() { drawer.open = !narrow.matches; }
+    sync();
+    narrow.addEventListener("change", sync);
+  })();
+</script>
+
+    <article class="guide__article">
+      <h1>构建源</h1>
+      <p>源通过其源状态中的 <code>signal</code>（<code>present</code> 或 <code>absent</code>）告诉服务器它是否有音频可提供。服务器决定是否对其进行流式传输：<code>signal</code> 只是一个提示，只有来自服务器的 <code>start</code> 才会打开流。本章介绍源如何设置 <code>signal</code>，以及何时拒绝 <code>start</code>。服务器端的内容见<a href="/sendspin/build/guide/server/#9-sources">服务器指南的第 9 步</a>。</p>
+<p>每个源都会报告 <code>signal</code>。根据用户的操作（例如按钮或共享开关）、在输入上检测到的音频，或两者兼有来设置它。无法判断的源报告 <code>absent</code>，因此遵循 <code>signal</code> 的服务器不会自行启动它。在源角色变为活动时、每次变化时，以及在再次报告 <code>available: true</code> 的更新中发送 <code>signal</code>，因为服务器只会计入它收到的 <code>signal</code>。</p>
+<p>规范：<a href="/sendspin/spec/#client--server-clientstate-source-object"><code>client/state</code> 源对象</a>、<a href="/sendspin/spec/#default-streaming-behavior">默认流式传输行为</a>。</p>
+<h2 id="" tabindex="-1"><a class="heading-anchor" href="#" aria-hidden="true">#</a>检测输入上的音频</h2>
+<p>检测由另一台设备通过纯音频连接馈入的输入上的音频，例如模拟线路输入或唱机前置放大器。另一台设备无法告诉你它正在播放，因此输入音频就是你所能依据的全部信息。</p>
+<p>将每个采集缓冲区的 RMS 电平与阈值进行比较。当电平在 100 ms 内持续达到或高于阈值时报告 <code>present</code>，当电平在 2 秒内持续低于阈值时报告 <code>absent</code>。将阈值设置得略高于输入的噪声底，在你的硬件上连接输入且不播放任何内容时测量。 <a href="https://github.com/Sendspin/sendspin-cpp/tree/main/examples/source_client">sendspin-cpp 源示例</a>使用这些保持时间，其 README 以 -50 dBFS 的阈值运行它。如果你有自己的值或更好的算法，请使用它们：规范对值和算法不作规定，也没有一致性测试检查它们。</p>
+<p>保持时间在启动后同样适用。服务器将激活后收到的第一个 <code>signal</code> 视为一次变化，因此从 <code>absent</code> 开始检测，并要求在报告 <code>present</code> 之前同样在阈值以上保持 100 ms。这样开机时的爆音就无法启动房间。在 sendspin-cpp 中，在你调用 <code>set_signal()</code> 之前，<code>signal</code> 为 <code>absent</code>。</p>
+<h2 id="-1" tabindex="-1"><a class="heading-anchor" href="#-1" aria-hidden="true">#</a>各类源分别检查什么</h2>
+<ul>
+<li>模拟线路输入、唱机前置放大器：如上所述的电平检测。</li>
+<li>蓝牙接收器：手机报告的播放状态。有些手机在暂停后会保持音频流打开一段时间，因此还要要求样本不是静音。</li>
+<li>桌面应用：共享开启且操作系统报告正在播放音频时为 <code>present</code>。</li>
+<li>HDMI ARC、S/PDIF：输入锁定加上对非静音样本的检查。电视在开机时会保持链路锁定，即使它发送静音时也是如此，因此仅凭锁定说明不了什么。</li>
+<li>麦克风：仅由用户操作触发，例如按钮。避免在麦克风上进行电平检测，因为那会使它一直处于监听状态，其使用中指示灯也会一直亮着。</li>
+</ul>
+<p>对样本的每一项检查都应用保持时间，而不仅仅是在线路输入上。短暂的声音，例如通知或电视菜单点击声，不应将 <code>signal</code> 变为 <code>present</code>：当这类声音与音乐共享同一流时，在报告 <code>present</code> 之前等待的时间要长于它们的持续时间。</p>
+<h2 id="-2" tabindex="-1"><a class="heading-anchor" href="#-2" aria-hidden="true">#</a>将多个输入合并为一个状态</h2>
+<p>当有多个因素设置 <code>signal</code> 时，例如按钮和检测，将它们合并为源所报告的那一个值：</p>
+<ul>
+<li>两者都必须一致：桌面应用仅在共享开启且音频播放时报告 <code>present</code>。</li>
+<li>任一即可：带按钮的线路输入盒在按下后或检测听到音频时报告 <code>present</code>。</li>
+</ul>
+<h2 id="-3" tabindex="-1"><a class="heading-anchor" href="#-3" aria-hidden="true">#</a>按钮及其指示灯</h2>
+<p>带按钮的源有两件事需要显示：它提供音频，以及它正在流式传输。使用单个指示灯时，瞬时按钮的工作方式如下：</p>
+<ol>
+<li>空闲：报告 <code>absent</code>，指示灯熄灭。</li>
+<li>用户按下按钮：报告 <code>present</code>，在服务器决策期间闪烁指示灯。</li>
+<li>服务器发送 <code>start</code>：打开流，指示灯常亮。继续报告 <code>present</code>，因为变为 <code>absent</code> 是停止的提示。</li>
+<li>用户再次按下：报告 <code>absent</code>，如果流已打开则结束它，指示灯熄灭。</li>
+<li>服务器结束流，通过 <code>stop</code> 或移除源角色或 <code>playback</code>：结束流，回到 <code>absent</code> 并关闭指示灯，这样再按一次就会再次请求。在带有 <code>unsupported_format</code> 的 <code>stop</code> 之后，仍然结束流，但保持 <code>signal</code> 不变并闪烁指示灯：服务器可能会再次发送 <code>start</code>，然后你以每个服务器都接受的格式打开流，或者如果你无法做到则拒绝它（见<a href="#decline-a-start">拒绝启动</a>）。</li>
+<li>一段时间后没有 <code>start</code> 到达：回到 <code>absent</code> 并关闭指示灯，可选地先闪烁错误提示。等待多久由你决定，但要留出几秒钟，因为服务器可能会在采取行动前暂缓一次变化。</li>
+</ol>
+<p>当用户从服务器启动源时，<code>start</code> 也可能在空闲时到达。打开流并将指示灯设为常亮，而不改变 <code>signal</code>。此时按下按钮会如第 4 步那样结束流。仅在按下后才进行流式传输的源则会拒绝这样的 <code>start</code>（见<a href="#decline-a-start">拒绝启动</a>）。</p>
+<p>共享开关，如桌面应用中的那样，是用户保持开启的设置。它在第 5 步和第 6 步中保持开启。在检测也会设置 <code>signal</code> 的盒子上，第 4 步到第 6 步只重置按钮的部分，而盒子在检测听到音频时继续报告 <code>present</code>。此时按下按钮不会改变服务器所看到的任何内容，因此在服务器停止这样的盒子后，用户需从服务器再次启动它。</p>
+<h2 id="-4" tabindex="-1"><a class="heading-anchor" href="#-4" aria-hidden="true">#</a>拒绝启动</h2>
+<p>当用户已表示拒绝时拒绝 <code>start</code>：共享已关闭、麦克风已静音，或用户拒绝了权限提示。如果服务器以 <code>unsupported_format</code> 停止了你，而你又无法生成每个服务器都接受的格式，也要拒绝：<code>flac</code> 或 <code>pcm</code>，16 或 24 位，1 或 2 声道，以及 16000、44100 或 48000 Hz。发送 <code>client-stream/end</code> 而不打开流。不要打开流并发送静音来代替，因为那样服务器会播放一个没有任何内容可提供的源。出于同样的原因，当用户在流运行期间静音或关闭共享时，用 <code>client-stream/end</code> 结束它并报告 <code>absent</code>。</p>
+<p>仅凭 <code>absent</code> 信号并不是拒绝的理由：当用户手动启动源时，例如播放检测遗漏的唱片，服务器可能会在不将 <code>signal</code> 变为 <code>present</code> 的情况下发送 <code>start</code>。源仍然可以选择仅在设备上的按下请求时才进行流式传输，并拒绝所有其他 <code>start</code>，例如麦克风应仅在有人按下其按钮时才打开。</p>
+<p>规范：<a href="/sendspin/spec/#source-command-semantics">源命令语义</a>、<a href="/sendspin/spec/#client--server-client-streamend"><code>client-stream/end</code></a>。</p>
+
+      <nav class="guide__pager" aria-label="上一章与下一章导航">
+        
+        <a class="guide__pager-link guide__pager-link--prev" href="/sendspin/build/guide/esphome/">
+          <span class="guide__pager-label">上一章</span>
+          <span class="guide__pager-title">ESPHome</span>
+        </a>
+        
+        
+        <a class="guide__pager-link guide__pager-link--next" href="/sendspin/build/guide/server/">
+          <span class="guide__pager-label">下一章</span>
+          <span class="guide__pager-title">Server step by step</span>
+        </a>
+        
+      </nav>
+    </article>
+  </div>
+</main>
+
+    
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__inner">
+          <div class="site-footer__brand">
+            <a href="/sendspin/" class="nav__logo" aria-label="Sendspin home">
+  <img class="nav__logo-image" src="/sendspin/images/sendspin-lockup.svg" width="148" height="35" alt="" />
+</a>
+
+            <p class="site-footer__tagline">
+              The open standard for music in every room — from the Open Home&nbsp;Foundation.
+            </p>
+            <p class="site-footer__tagline site-footer__tagline--analytics">
+              本站使用 <a
+                href="https://www.openhomefoundation.org/blog/making-our-web-analytics-open-source-with-plausible/"
+                rel="noopener">privacy-first analytics</a> 帮助我们改进网站。你可以在我们的 <a
+                href="https://plausible.openhomefoundation.org/sendspin-audio.com" rel="noopener">公开面板查看全部数据</a>.
+            </p>
+          </div>
+
+          <div class="site-footer__col">
+            <h5>听音乐</h5>
+            <ul>
+              
+              <li><a href="/sendspin/#whole-room">体验</a></li>
+              
+              <li><a href="/sendspin/#live-demo">在线演示</a></li>
+              
+              <li><a href="/sendspin/#start">快速开始</a></li>
+              
+              <li><a href="https://www.home-assistant.io/connect/aux-2/">Connect AUX-2</a></li>
+              
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <h5>构建</h5>
+            <ul>
+              
+              <li><a href="/sendspin/build/">用 Sendspin 构建</a></li>
+              
+              <li><a href="/sendspin/build/manufacturers/">面向硬件厂商</a></li>
+              
+              <li><a href="/sendspin/build/guide/">实施指南</a></li>
+              
+              <li><a href="/sendspin/build/sdks/">SDK 与库</a></li>
+              
+              <li><a href="/sendspin/spec/">规范</a></li>
+              
+              <li><a href="https://www.github.com/Sendspin">GitHub</a></li>
+              
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <h5>社区</h5>
+            <ul>
+              
+              <li><a href="https://discord.gg/kaVm8hGpne">Discord</a></li>
+              
+              <li><a href="https://www.openhomefoundation.org">Open Home Foundation</a></li>
+              
+              <li><a href="mailto:sendspin@openhomefoundation.org">联系我们</a></li>
+              
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__legal">
+          <span>© Sendspin · Open Home Foundation. Sendspin is at Release Candidate 2; the spec is being finalized. <a href="/sendspin/licensing/">许可与商标</a></span>
+          <span>产自温暖的瑞士。</span>
+        </div>
+      </div>
+    </footer>
+    
+    
+    
+  </body>
+</html>
