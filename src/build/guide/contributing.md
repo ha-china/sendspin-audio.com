@@ -43,7 +43,7 @@ Pull request 模板中只有一个复选框：为该贡献接受[贡献者许可
 
 本项目接受经过实践检验的变更。如果您想要新的消息、字段或角色，请先制作原型，通常是在 Music Assistant 和一个客户端中实现，并带着您的经验而来：您构建了什么、哪些可行、以及规范需要说明什么。没有实现支撑的提案会被讨论，但很少会被合并。
 
-请使用[应用特定角色](/build/spec/#application-specific-roles)（application-specific roles），它们以下划线开头并带有明确的版本。将 `_wip_<role>@v1` 用于旨在成为规范一部分的草案，将 `_vendorname_<role>@v1` 用于特定于您产品的内容。服务器会忽略它们未实现的角色，因此草案角色可以随产品发布，并在开放环境中不断完善。
+Use [application-specific roles](/spec/#application-specific-roles), which start with an underscore and carry an explicit version. Use `_wip_<role>@v1` for a draft meant to become part of the specification, and `_vendorname_<role>@v1` for something specific to your products. Servers ignore roles they do not implement, so a draft role can ship in a product and be refined in the open.
 
 协议规则应放入规范中，实现建议应放入本指南中。读起来像教程的规范 pull request 会被要求移到这里，而开始定义行为的指南章节则会被要求改为指向规范。
 
@@ -51,7 +51,7 @@ Pull request 模板中只有一个复选框：为该贡献接受[贡献者许可
 
 ## 面向实现者的角色版本控制
 
-角色版本是协议在不破坏已发布内容的情况下增加功能的方式。请遵循[角色版本控制](/build/spec/#role-versioning)和[协议演进](/build/spec/#protocol-evolution)：
+Role versions are how the protocol gains features without breaking what already ships. Follow [Role Versioning](/spec/#role-versioning) and [Protocol evolution](/spec/#protocol-evolution):
 
 - **客户端会列出它支持的每个版本**，按优先级从高到低排列：`["player@v2", "player@v1"]`。服务器激活它实现的第一个版本，绝不会激活客户端未列出的版本。
 - **服务器会实现其所声明规范中每个角色的每个版本**，并将对未知角色或版本的请求作为需要更新的信号加以跟踪。

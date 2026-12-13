@@ -50,7 +50,7 @@ conformance run --from your-impl --to target-impl
 
 ## 测量同步
 
-规范设定了稳态下 ±1 ms 的[精度下限](/build/spec/#sync-accuracy)和 ±0.5 ms 的目标值。两者都在音频输出处测量，以你自己的时间滤波器（time filter）所预测的本地时间应为多少为基准，并减去所配置的输出延迟。下限是测试套件和认证计划对你的硬性要求；而目标值则是让同一房间里的两个音箱听起来不发糊的保障。
+The specification sets an [accuracy floor](/spec/#sync-accuracy) of ±1 ms in steady state and a target of ±0.5 ms. Both are measured at the audio output, against what your own time filter predicts the local time should be, with the configured output delay subtracted. The floor is what the suite and the certification program hold you to; the target is what keeps two speakers in one room from sounding smeared.
 
 [sync-test](https://github.com/Sendspin/sync-test) 测量两个客户端之间的实际偏移量：它通过两个客户端播放测试信号，用 USB 声卡的两个声道分别录制，并报告随时间变化的差异。将 sendspin-cpp-cli 放在一个声道，你的实现放在另一个声道，然后运行：
 
@@ -63,12 +63,12 @@ conformance run --from your-impl --to target-impl
 
 用你的设备与一台服务器逐项进行这些演练。既要检查协议的行为，也要检查用户看到的内容。
 
-- **配对状态下恢复出厂设置。**服务器的下一次连接会落入 [Sentinel 回退](/build/spec/#sentinel-fallback)。服务器不得播放，应告知其操作者并提供重新配对；客户端则以全新未配对设备的状态回归，其出厂身份和配对 PSK 保持完好。
-- **通过与六台服务器配对来逐出记录。**客户端至少存储[五条配对记录](/build/spec/#pairing-records)，并且绝不因空间不足而让配对失败。确认第六次配对成功，并且被逐出的服务器收到的是清晰的凭据不匹配信号，而不是挂起。
-- **在配对过程中断开网络。**在 `client/pair-init` 和最终确认步骤之间将接入点断电重启。双方都应超时、干净地中止并允许新的尝试，且任何一方都不会留下写了一半的记录。
-- **连续五次输入错误代码。**静态配对窗口会在[第五次失败尝试](/build/spec/#pairing-window)后关闭；动态代码尝试在轮次上限处停止。检查设备是否通过你在文档中记载的操作者操作来恢复，以及服务器是否说明其停止的原因。
-- **从备份恢复服务器。**服务器身份密钥必须保留，否则每台已配对的设备都会把恢复后的服务器当作陌生人。执行备份、擦除、恢复，并确认已配对的设备无需重新配对即可重新连接。
-- **两台服务器相争。**先从一台服务器开始播放，再从另一台开始。落败的服务器收到 `another_server`，继续将设备显示为可用，并且不会陷入循环重连。然后从一台发起配对尝试、从另一台开始播放：配对尝试绝不能被中断。
+- **Factory reset while paired.** The server's next connection lands in the [Sentinel fallback](/spec/#sentinel-fallback). The server must not play, should tell its operator and offer re-pairing; the client comes back as a fresh, unpaired device with its manufactured identity and pairing PSK intact.
+- **Evict records by pairing with six servers.** A client stores at least [five pairing records](/spec/#pairing-records) and never fails a pairing for lack of space. Confirm the sixth pairing succeeds and the evicted server gets a clean credential-mismatch signal rather than a hang.
+- **Pull the network during pairing.** Power-cycle the access point between `client/pair-init` and the finalize step. Both sides should time out, abort cleanly and allow a new attempt, with no half-written record on either side.
+- **Enter the wrong code five times.** A static pairing window closes on its [fifth failed attempt](/spec/#pairing-window); a dynamic code attempt stops at the round limit. Check that the device recovers through the operator action you documented, and that the server says why it stopped.
+- **Restore the server from a backup.** The server identity key must survive, or every paired device treats the restored server as a stranger. Back up, wipe, restore, and confirm paired devices reconnect without re-pairing.
+- **Two servers fighting.** Start playback from one server, then from the other. The losing server receives `another_server`, keeps showing the device as available and does not reconnect in a loop. Then start a pairing attempt from one and playback from the other: the pairing attempt is never interrupted.
 
 ## 各角色的互操作性检查清单
 

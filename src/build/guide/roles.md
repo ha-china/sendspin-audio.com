@@ -19,7 +19,7 @@ order: 12
 | `visualizer` | 接收与音频同步的响度、节拍、频谱和峰值事件。 | 灯光或屏幕，以及时间滤波器（time filter）。 | 灯带、LED 点阵、灯具、可视化屏幕。 |
 | `color` | 接收从专辑封面或音乐中提取的小型调色板，并保证对比度。 | 任何能显示颜色的东西。 | 氛围灯、显示屏上的 UI 主题配色。 |
 
-规范：[角色版本控制](/build/spec/#role-versioning)，以及从[播放器消息](/build/spec/#player-messages)开始的每个角色各自的章节。
+Spec: [Role Versioning](/spec/#role-versioning), and one section per role from [Player messages](/spec/#player-messages) onwards.
 
 ## 角色如何组合
 

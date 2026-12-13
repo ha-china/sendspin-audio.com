@@ -13,7 +13,7 @@ order: 31
 
 对于正在由另一台服务器播放的设备，显示第四种状态。你与它的连接以 `another_server` 结束，或因 `concurrent_attempt` 被拒绝；此时应将其显示为可用，如果知道它去了哪里就加以说明，并让下一条播放命令把它夺回来。
 
-规范：[未配对访问](/build/spec/#unpaired-access)、[`client/goodbye`](/build/spec/#client--server-clientgoodbye)。
+Spec: [Unpaired Access](/spec/#unpaired-access), [`client/goodbye`](/spec/#client--server-clientgoodbye).
 
 ## 批准或配对
 
@@ -21,7 +21,7 @@ order: 31
 
 支持未配对访问的设备会为它的操作者所批准的任何服务器播放。为批准提供一个专用控件，例如设备所在行上的“允许此设备”或类似按钮。对于播放角色，你也可以把一个明确表示“使用此设备”的操作作为默示批准，比如直接在设备上按下播放；给刚开箱的音箱按下播放键就听到音乐，正是人们从投屏（casting）中熟悉的那种体验。绝不要对源（source）角色默示批准：输入源只能通过明确的控件获得批准。批准在重启后依然有效，操作者可以撤销它，设备配对时它会被丢弃，因为配对取代了它。
 
-规范：[未配对访问](/build/spec/#unpaired-access)、[源消息](/build/spec/#source-messages)。
+Spec: [Unpaired Access](/spec/#unpaired-access), [Source messages](/spec/#source-messages).
 
 ### 配对作为一种操作
 
@@ -29,7 +29,7 @@ order: 31
 
 每台设备也都实现了配对 PSK 方式，但不要让它进入面向用户的流程。它是为自动化准备的：Home Assistant 把 ESPHome 设备的令牌交给 Music Assistant，设备随即显示为已配对，全程无人被询问任何问题。通过 API 或高级设置页面将它提供给集成（integration）和管理员。不要把它放进配对码输入界面。无论在哪里接受令牌，都要宽松地解析：去除首尾空白、转为大写、接受带或不带 `SP:` 前缀的输入，并把 `9` 读作 `2`，因为令牌字母表用其中一个替代另一个。在开始之前，检查令牌内的客户端密钥是否是该连接的 `client_id`。如果令牌属于另一台设备，先解释这种不匹配，然后再开始握手。
 
-规范：[配对方式描述符](/build/spec/#client--server-clienthello-pair-method-descriptor)、[配对令牌](/build/spec/#pairing-token)、[配对 PSK 流程](/build/spec/#pairing-psk-flow)。
+Spec: [pair-method descriptor](/spec/#client--server-clienthello-pair-method-descriptor), [Pairing Token](/spec/#pairing-token), [Pairing PSK Flow](/spec/#pairing-psk-flow).
 
 ### 输入配对码
 
@@ -37,7 +37,7 @@ order: 31
 
 动态配对码输错后，设备会要求再来一轮，并再次显示或朗读同一个配对码。静态配对码输错后，本次尝试即告失败，你需要开始一次新的尝试，且不能超出设备配对窗口所允许的五次。提示“该配对码不匹配”，并把光标放回第一个输入格。当设备暂时搁置一次尝试时，它会发送 `client/pair-pending`，有时附带一条 `message`，例如“请按背面的配对按钮”。请逐字显示这条消息，作为归于设备名下的纯文本，绝不要将其渲染为标记或链接，因为它来自一个你尚未验证身份的对端。等待期间要应用你自己的超时机制；从不回应的设备不能让加载图标永远转下去。取消按钮会发送带 `user_cancelled` 原因的 `pair/abort`，随后发送一个离开配对的激活（activation），这样设备就能显示尝试结束的原因。
 
-规范：[配对码展示](/build/spec/#pairing-code-presentation)、[轮次](/build/spec/#rounds)、[配对窗口](/build/spec/#pairing-window)、[`client/pair-pending`](/build/spec/#client--server-clientpair-pending)、[`pair/abort`](/build/spec/#client--server-pairabort)、[进入和离开配对](/build/spec/#entering-and-leaving-pairing)。
+Spec: [Pairing Code Presentation](/spec/#pairing-code-presentation), [Rounds](/spec/#rounds), [Pairing Window](/spec/#pairing-window), [`client/pair-pending`](/spec/#client--server-clientpair-pending), [`pair/abort`](/spec/#client--server-pairabort), [Entering and leaving pairing](/spec/#entering-and-leaving-pairing).
 
 <div class="callout callout--example">
 <p class="callout__title">Music Assistant 是这样做的</p>
@@ -57,13 +57,13 @@ order: 31
 
 双方都持久化了记录之后，你用新密钥对现有连接重新握手。什么都不会关闭，正在运行的流继续运行。从那时起将设备显示为已配对。在设备页面上提供取消配对（unpair）：`server/unpair` 让双方都忘记这条记录，设备以 `unpaired` 为原因道别，随后它再次成为未知设备，直到有人批准或配对它。
 
-规范：[重新握手](/build/spec/#re-handshake)、[`server/unpair`](/build/spec/#server--client-serverunpair)。
+Spec: [Re-handshake](/spec/#re-handshake), [`server/unpair`](/spec/#server--client-serverunpair).
 
 ### 凭据不匹配
 
 你配对过的设备可能会不再认得你：它被恢复出厂设置，它为给另一台服务器腾出空间而驱逐了你的记录，或者一次配对在两条 finalize 消息之间被中断。此时握手会回退到 Sentinel 密钥，并在已完成身份验证的前提下告诉你：设备无法使用你的凭据。不要悄无声息地以未配对会话继续运行。规范禁止在你的记录仍存在时在该设备上播放，而静默回退正是中间人（man in the middle）求之不得的事情。在设备上显示警告“此设备不再识别此服务器”，列出可能的原因，并提供重新配对，它会替换原来的记录。
 
-规范：[Sentinel 回退](/build/spec/#sentinel-fallback)、[配对记录](/build/spec/#pairing-records)。
+Spec: [Sentinel Fallback](/spec/#sentinel-fallback), [Pairing Records](/spec/#pairing-records).
 
 ## 播放
 
@@ -73,7 +73,7 @@ order: 31
 
 源（source）有自己独立的流程：单独且明确的批准、一种清晰的开始和停止播放输入的方式，以及流式传输期间的可见指示。麦克风设备出厂时未配对访问处于关闭状态。要说明它需要先配对，用户才能批准它。
 
-规范：[`server/hello`](/build/spec/#server--client-serverhello)、[源消息](/build/spec/#source-messages)。
+Spec: [`server/hello`](/spec/#server--client-serverhello), [Source messages](/spec/#source-messages).
 
 <div class="callout callout--example">
 <p class="callout__title">Music Assistant 是这样做的</p>
@@ -95,7 +95,7 @@ order: 31
 
 已配对、已批准和未知这几种状态在设置中也要保持可见，并在它们旁边提供取消配对和撤销操作，这样卖掉音箱的操作者就能在一个地方把它忘记。
 
-规范：[外部源处理](/build/spec/#external-source-handling)。
+Spec: [External Source Handling](/spec/#external-source-handling).
 
 ## 需要设计的状态
 

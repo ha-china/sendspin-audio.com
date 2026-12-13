@@ -22,13 +22,13 @@ order: 21
 
 绝不要同时列出两种代码方法，否则服务器将不得不询问操作者该使用哪一种，而操作者无从知晓。厂商应用可以算作显示屏：设备照常生成代码，由应用展示出来；这也涵盖了通过固件更新获得 Sendspin、标签上并未印有代码的设备。
 
-规范：[方法（Methods）](/build/spec/#methods)、[配对方法描述符（pair-method descriptor）](/build/spec/#client--server-clienthello-pair-method-descriptor)。
+Spec: [Methods](/spec/#methods), [pair-method descriptor](/spec/#client--server-clienthello-pair-method-descriptor).
 
 ## 配对 PSK 用于自动化场景
 
 每个客户端还实现了配对 PSK（pre-shared key，预共享密钥）方法，用于系统之间的自动配对：例如 Home Assistant 将 ESPHome 设备的密钥交给 Music Assistant，使设备直接以已配对状态出现；厂商的云服务或应用为其管理的服务器做预配置；一台服务器代表另一台服务器注册设备。设备把该密钥以配对令牌（pairing token，文本或二维码，以 `SP:` 开头）的形式暴露给获准读取它的系统；用户永远不需要手动输入。请像对待 Wi-Fi 密码一样对待该令牌：仅供所有者自己的平台使用，绝不能印在访客可以拍摄到的地方。
 
-规范：[PSK 配对流程（Pairing PSK Flow）](/build/spec/#pairing-psk-flow)、[配对令牌（Pairing Token）](/build/spec/#pairing-token)。
+Spec: [Pairing PSK Flow](/spec/#pairing-psk-flow), [Pairing Token](/spec/#pairing-token).
 
 ## 显示和播报代码
 
@@ -36,25 +36,25 @@ order: 21
 
 具备语音功能的设备自带数字音频。本项目目前既不提供也不托管语音包，但如果确有需求，将来可能会托管。请按照 RFC 4647 查找规则，从 `server/hello` 中的 `languages` 提示里选择语言；若没有任何匹配项，则回退到你自己的默认语言。数字之间保留较短的间隔，两组三位数字之间保留较长的间隔。代码在各轮之间保持不变，所以每轮开始时都要重新播报一遍；操作者可能第一次没有听到。
 
-规范：[配对代码呈现（Pairing Code Presentation）](/build/spec/#pairing-code-presentation)、[配对令牌（Pairing Token）](/build/spec/#pairing-token)、[动态配对代码流程（Dynamic Pairing Code Flow）](/build/spec/#dynamic-pairing-code-flow)。
+Spec: [Pairing Code Presentation](/spec/#pairing-code-presentation), [Pairing Token](/spec/#pairing-token), [Dynamic Pairing Code Flow](/spec/#dynamic-pairing-code-flow).
 
 ## 未配对访问的默认值由你决定
 
 设备出厂时是否默认开启未配对访问由制造商决定。音箱通常出厂即开启，因为用户期望能在应用里选中这台设备就开始播放音乐。麦克风和其他涉及隐私的输入设备则出厂即关闭。无论你如何设置，音源角色始终需要服务器端的明确批准。更改该设置是在设备上或你的应用中进行的本地操作，服务器永远无法代为执行。用户启用该功能后，请在现有的所有未配对连接上发送带 `restart` 原因的 `client/goodbye`，这样下一个 `client/hello` 就能通告新值。
 
-规范：[未配对访问（Unpaired Access）](/build/spec/#unpaired-access)。
+Spec: [Unpaired Access](/spec/#unpaired-access).
 
 ## 配对记录
 
 至少存储五条记录，每条记录包含一个长期 PSK 和该服务器的 `server_id`。当第六次配对到来时，逐出最近最少使用、且未支撑任何已打开连接的记录。你无需通知被逐出的服务器：它的下一次握手会引用一个你已不再持有的 PSK，并回退到 Sentinel 密钥，因此该服务器可以再次提议配对。
 
-规范：[配对记录（Pairing Records）](/build/spec/#pairing-records)、[Sentinel 回退（Sentinel Fallback）](/build/spec/#sentinel-fallback)。
+Spec: [Pairing Records](/spec/#pairing-records), [Sentinel Fallback](/spec/#sentinel-fallback).
 
 ## 配对与播放并行运行
 
 用于配对的 `server/activate` 不会影响你的角色、流或分组。只需暂停出通道（out-channel）：播报代码时将扬声器静音，显示代码时接管显示屏。流仍在继续运行，其时间轴不受影响，因此应丢弃尝试期间已调度的音频，并在尝试结束后同步恢复播放。为每次尝试设定约两分钟的超时（从其第一条消息算起），超时后使用 `attempt_timeout` 中止。
 
-规范：[进入与退出配对（Entering and leaving pairing）](/build/spec/#entering-and-leaving-pairing)。
+Spec: [Entering and leaving pairing](/spec/#entering-and-leaving-pairing).
 
 ## 轮次、冷却与操作者操作
 
@@ -69,7 +69,7 @@ order: 21
 
 对于这类产品，操作者的操作必须是刻意的。对于硬接线、固定安装、不会有人意外拔掉电源的设备，断电重启可以算作有效操作。而对于接在带开关插座上的设备或便携式电池供电设备，断电重启则不算数，因为这类设备经常被断电重启，而且智能插座还能远程做到这一点。请改用断电重启模式、长按或设备 UI。当尝试被暂缓时，请通过 `client/pair-pending` 说明情况，附上一条简短的人性化消息，并使用服务器提示中的语言，以便服务器告知操作者该怎么做。
 
-规范：[轮次（Rounds）](/build/spec/#rounds)、[`client/pair-pending`](/build/spec/#client--server-clientpair-pending)。
+Spec: [Rounds](/spec/#rounds), [`client/pair-pending`](/spec/#client--server-clientpair-pending).
 
 ## 静态代码与配对窗口
 
@@ -77,19 +77,19 @@ order: 21
 
 当窗口因失败而关闭时，不要点亮常亮的“锁定”LED。让锁定状态安静且可恢复：下一次动作即可开启新窗口。
 
-规范：[静态配对代码流程（Static Pairing Code Flow）](/build/spec/#static-pairing-code-flow)、[配对窗口（Pairing Window）](/build/spec/#pairing-window)。
+Spec: [Static Pairing Code Flow](/spec/#static-pairing-code-flow), [Pairing Window](/spec/#pairing-window).
 
 ## 配对尝试结束时
 
 服务器在离开配对之前的任何时刻，都可能以 `user_cancelled` 原因通过 `pair/abort` 中止。向用户展示尝试结束的原因——是他们在服务器端取消了操作、代码有误还是超时——并将出通道恢复为正常使用。被取消的尝试不会消耗配对窗口，且仅当代码已经开始播报或显示时才计入轮次上限。
 
-规范：[`pair/abort`](/build/spec/#client--server-pairabort)。
+Spec: [`pair/abort`](/spec/#client--server-pairabort).
 
 ## 安全与法规说明
 
-未配对会话和静态代码会话仅在设置阶段暴露于中间人（man in the middle）攻击之下。配对完成后，之后的每个连接都由长期 PSK 和 Noise 握手完成身份验证。轮次上限和动作门控为测试实验室提供了可援引的规范章节，用于对应 ETSI EN 303 645 第 5.1-5 条以及 EN 18031-1 AUM-6；请在你的合规文件中引用[轮次（Rounds）](/build/spec/#rounds)和[配对窗口（Pairing Window）](/build/spec/#pairing-window)。
+Unpaired and static-code sessions are exposed to a man in the middle during setup only. Once pairing completes, every later connection is authenticated by the long-term PSK and the Noise handshake. The round limit and the gesture gating give a test lab a specification section to point at for ETSI EN 303 645 provision 5.1-5 and EN 18031-1 AUM-6; cite [Rounds](/spec/#rounds) and [Pairing Window](/spec/#pairing-window) in your compliance file.
 
-规范：[未配对访问（Unpaired Access）](/build/spec/#unpaired-access)、[加密（Encryption）](/build/spec/#encryption)。
+Spec: [Unpaired Access](/spec/#unpaired-access), [Encryption](/spec/#encryption).
 
 <div class="callout callout--example">
 <p class="callout__title">sendspin-cpp 是这样做的</p>

@@ -8,7 +8,7 @@ Sendspin 是免费且开放的，并将永远如此：任何人都可以实现�
 
 ## 协议规范
 
-[Sendspin 规范](/build/spec/) 以 <a href="https://github.com/Sendspin/spec/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Community Specification License 1.0</a> 发布。该许可包含每位贡献者授予的免版税专利许可，适用于规范<a href="https://github.com/Sendspin/spec/blob/main/SCOPE.md" target="_blank" rel="noopener noreferrer">范围</a>内的实现，因此您可以将 Sendspin 集成到您的产品中，而无需向任何人付费或请求许可。
+The [Sendspin specification](/spec/) is published under the <a href="https://github.com/Sendspin/spec/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Community Specification License 1.0</a>. The license includes a royalty-free patent license from every contributor for implementations within the specification's <a href="https://github.com/Sendspin/spec/blob/main/SCOPE.md" target="_blank" rel="noopener noreferrer">scope</a>, so you can build Sendspin into your product without paying anyone or asking for permission.
 
 对规范的贡献依据 <a href="https://github.com/Sendspin/spec/blob/main/CONTRIBUTOR-LICENSE-AGREEMENT.md" target="_blank" rel="noopener noreferrer">贡献者许可协议</a> 接受。规范按“原样”提供，不附带任何保证；完整的免责声明请参见许可协议。
 

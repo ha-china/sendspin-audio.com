@@ -5,7 +5,7 @@ order: 11
 mermaid: true
 ---
 
-本章介绍客户端、服务器以及它们之间的连接。每一节的末尾都有一个链接，指向[规范](/build/spec/)中定义相关内容的部分。
+This chapter introduces clients, servers and the connections between them. Each section ends with a link to the part of the [specification](/spec/) that defines it.
 
 ## 客户端与服务器
 
@@ -24,7 +24,7 @@ Sendspin 的大多数设计决策都把复杂性推给服务器。客户端只�
 
 </div>
 
-规范：[定义](/build/spec/#definitions)、[角色版本管理](/build/spec/#role-versioning)。
+Spec: [Definitions](/spec/#definitions), [Role Versioning](/spec/#role-versioning).
 
 ## 一次会话的全过程
 
@@ -52,7 +52,7 @@ sequenceDiagram
 
 握手之后的一切都是用于控制的 JSON 文本消息，以及用于音频、封面和可视化数据的小型二进制消息，全部通过同一个 WebSocket 连接传输。
 
-规范：[协议概览](/build/spec/#protocol-overview)、[通信](/build/spec/#communication)。
+Spec: [Protocol overview](/spec/#protocol-overview), [Communication](/spec/#communication).
 
 ## 发现与连接
 
@@ -62,7 +62,7 @@ sequenceDiagram
 
 WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的那一层。
 
-规范：[建立连接](/build/spec/#establishing-a-connection)、[多个服务器](/build/spec/#multiple-servers-server-initiated)。
+Spec: [Establishing a Connection](/spec/#establishing-a-connection), [Multiple servers](/spec/#multiple-servers-server-initiated).
 
 ## 加密与身份
 
@@ -76,7 +76,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 - 设备的**配对 PSK**：服务器通过带外途径获得了设备的密钥，通常经由自动化流程（例如 Home Assistant 把它传给 Music Assistant），这样两者无需任何人输入配对码即可完成配对。
 - 公开的 **Sentinel PSK**：尚未有人证明任何身份。这是*未配对*会话，如果制造商允许，用它就足以在音箱上播放音乐，而且它是基于配对码进行配对的起点。
 
-规范：[加密](/build/spec/#encryption)、[预共享密钥](/build/spec/#pre-shared-key)。
+Spec: [Encryption](/spec/#encryption), [Pre-Shared Key](/spec/#pre-shared-key).
 
 ## 配对与未配对访问
 
@@ -86,7 +86,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 
 [信任模型章节](/build/guide/pairing-and-encryption/)解释了其中的安全特性。[客户端配对](/build/guide/client/pairing/)和[服务器 UX](/build/guide/server/ux/)章节介绍了需要构建的内容。
 
-规范：[配对](/build/spec/#pairing)、[未配对访问](/build/spec/#unpaired-access)。
+Spec: [Pairing](/spec/#pairing), [Unpaired Access](/spec/#unpaired-access).
 
 ## 时间
 
@@ -94,7 +94,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 
 由于每个客户端都把相同的服务器时间戳换算到自己的时钟上，十几个不同品牌的音箱都能在亚毫秒级的误差范围内播放同一个采样。播放器只有在过滤器收敛之后才会把自己报告为可用。随后它会在输出端测量误差，以人耳不可察觉的方式进行校正，并丢弃到达得太晚的音频。
 
-规范：[时钟同步](/build/spec/#clock-synchronization)、[播放同步](/build/spec/#playback-synchronization)。
+Spec: [Clock Synchronization](/spec/#clock-synchronization), [Playback Synchronization](/spec/#playback-synchronization).
 
 ## 流、数据块与缓冲区
 
@@ -102,7 +102,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 
 队列是一条连续的流。曲目切换不会使它重启，这正是无缝播放和交叉淡入淡出（crossfade）能够实现的原因。拖动进度（seek）或跳转到另一曲目会清空缓冲区，然后流从新的位置继续。
 
-规范：[`stream/start`](/build/spec/#server--client-streamstart)、[服务器音频发送约束](/build/spec/#server-audio-send-constraints)。
+Spec: [`stream/start`](/spec/#server--client-streamstart), [Server Audio Send Constraints](/spec/#server-audio-send-constraints).
 
 ## 组
 
@@ -110,7 +110,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 
 当其他东西接管了设备（比如用户把电视切换到 HDMI）时，客户端要么离开组（如果 Sendspin 之后仍可随时把它收回来），要么把自己报告为不可用（如果它不会让出）。服务器会把它停放到自己的已停止组中，并记住它原来来自哪里，但绝不会自行把它拉回来。
 
-规范：[`group/update`](/build/spec/#server--client-groupupdate)、[外部源处理](/build/spec/#external-source-handling)、[Switch 命令循环](/build/spec/#switch-command-cycle)。
+Spec: [`group/update`](/spec/#server--client-groupupdate), [External Source Handling](/spec/#external-source-handling), [Switch command cycle](/spec/#switch-command-cycle).
 
 ## 版本管理与演进
 
@@ -118,7 +118,7 @@ WebSocket 本身就是普通的 `ws://`，所有机密性都来自其内部的�
 
 你可以使用 `_vendorname_` 前缀添加自己的角色，以实现产品特有的功能；本项目也使用同样的机制，在草案角色进入规范之前进行试用。
 
-规范：[角色版本管理](/build/spec/#role-versioning)、[协议演进](/build/spec/#protocol-evolution)、[应用专属角色](/build/spec/#application-specific-roles)。
+Spec: [Role Versioning](/spec/#role-versioning), [Protocol evolution](/spec/#protocol-evolution), [Application-Specific Roles](/spec/#application-specific-roles).
 
 ## 术语表
 

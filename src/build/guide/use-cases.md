@@ -74,11 +74,11 @@ order: 13
     <h3>黑胶唱机、AUX 或蓝牙桥接器</h3>
     <p><strong>角色：</strong>音源。</p>
     <ul>
-      <li>设备负责采集音频、加上时间戳并发送。服务器负责重采样和混音。</li>
-      <li>能检测到信号时就报告线路感应（line sense）；这样服务器可以在唱针落下时启动房间，在唱片结束时停止。</li>
-      <li>使用来自时间滤波器的时间戳并包含漂移，而不只是偏移量，否则音频流会在一晚上逐渐跑偏。</li>
-      <li>网络卡顿之后，丢弃积压的数据，从实时采集处恢复播放，而不是把旧音频一次性突发发送出来。</li>
-      <li>音源始终需要在服务器上获得操作者的明确批准，而带麦克风的设备出厂时应默认关闭未配对访问。</li>
+      <li>The device captures, timestamps and sends audio. The server resamples and mixes.</li>
+      <li>Report in <code>signal</code> whether the input has audio, so the server can start the room when the needle drops and stop it when the record ends. See <a href="/build/guide/client/source/">building a source</a>.</li>
+      <li>Timestamp from the time filter including drift, not offset alone, or the stream wanders over an evening.</li>
+      <li>After a network stall, drop the backlog and resume from live capture instead of bursting old audio.</li>
+      <li>A source always requires explicit operator approval on the server, and devices with a microphone should ship with unpaired access off.</li>
     </ul>
   </div>
   <div class="hub-card">

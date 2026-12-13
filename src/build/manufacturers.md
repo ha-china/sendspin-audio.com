@@ -48,7 +48,7 @@ Sendspin 充当您的硬件与用户音乐内容之间的“编排层”。
 - **自动发现：** 设备无需复杂的手动配对即可立即相互识别，为最终用户带来“即插即用”的体验。
 - **开放实现：** 我们提供开放的规范和参考代码，让您的工程师能够将该协议直接集成到您现有的固件中。
 
-**准备好开始开发了吗？** 请查看[规范](/build/spec/)和[代码](/build/sdks/)。
+**Ready to build?** Check out the [specifications](/spec/) and [code](/build/sdks/).
 
 ### 由 Open Home Foundation 提供保护
 
@@ -72,6 +72,6 @@ We are looking for forward-thinking manufacturers to help us pioneer this exciti
 
 ### 立即开始开发
 
-- [Sendspin 实现指南](/build/guide/)
-- [SDK 与库](/build/sdks/)
-- [协议规范](/build/spec/)
+- [Sendspin implementation guide](/build/guide/)
+- [SDKs & libraries](/build/sdks/)
+- [Protocol specification](/spec/)

@@ -30,24 +30,14 @@ custom_main: true
         {% endfor %}
         <p class="eyebrow guide__nav-section">更多</p>
         <ul class="guide__nav-list">
-          <li><a class="guide__nav-link" href="/build/sdks/">SDK 与工具</a></li>
-          <li><a class="guide__nav-link" href="/build/spec/">协议规范</a></li>
-          <li><a class="guide__nav-link" href="/licensing/">许可与商标</a></li>
-          <li><a class="guide__nav-link" href="/build/guide/all/">单页 / PDF</a></li>
+          <li><a class="guide__nav-link" href="/build/sdks/">SDKs &amp; tools</a></li>
+          <li><a class="guide__nav-link" href="/spec/">Protocol specification</a></li>
+          <li><a class="guide__nav-link" href="/licensing/">Licensing &amp; trademarks</a></li>
+          <li><a class="guide__nav-link" href="/build/guide/all/">One page / PDF</a></li>
         </ul>
       </nav>
     </details>
-    <script>
-      // A closed <details> cannot be opened from CSS, so keep the drawer open on
-      // wide screens and collapsed on narrow ones, also across resizes.
-      (function () {
-        var drawer = document.querySelector(".guide__drawer");
-        var narrow = window.matchMedia("(max-width: 900px)");
-        function sync() { drawer.open = !narrow.matches; }
-        sync();
-        narrow.addEventListener("change", sync);
-      })();
-    </script>
+    {% include "drawer-script.html" %}
     <article class="guide__article">
       <h1>{{ title }}</h1>
       {{ content }}

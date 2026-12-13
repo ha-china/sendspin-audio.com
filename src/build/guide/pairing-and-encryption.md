@@ -15,7 +15,7 @@ mermaid: true
 
 配对则对加密连接另一端的对端进行身份验证。
 
-规范：[加密](/build/spec/#encryption)、[模式](/build/spec/#pattern)。
+Spec: [Encryption](/spec/#encryption), [Pattern](/spec/#pattern).
 
 ## 组成部分
 
@@ -33,7 +33,7 @@ mermaid: true
 
 **前言（prologue）**将明文的起始消息混入握手过程，因此篡改它们会破坏握手。**重新握手（re-handshake）**在一个活跃连接内使用不同的 PSK 重新运行该模式，从而在不中断流的情况下将会话从未配对提升为已配对。
 
-规范：[密码套件](/build/spec/#cipher-suites)、[身份](/build/spec/#identities)、[预共享密钥](/build/spec/#pre-shared-key)、[前言](/build/spec/#prologue)、[重新握手](/build/spec/#re-handshake)。
+Spec: [Cipher Suites](/spec/#cipher-suites), [Identities](/spec/#identities), [Pre-Shared Key](/spec/#pre-shared-key), [Prologue](/spec/#prologue), [Re-handshake](/spec/#re-handshake).
 
 ## 三种配对方式
 
@@ -43,7 +43,7 @@ mermaid: true
 
 **静态配对码。** 同样使用 PAKE，但八位数字码是固定的并印在设备上，因此任何知道该码的人都可以配对。有两点限制了其暴露面：一次尝试需要操作者在设备上做出一个打开配对窗口的手势操作，并且该窗口在五次失败尝试后关闭。它专为没有显示屏或扬声器的设备而设；有显示屏或扬声器的设备应使用动态码。
 
-规范：[方法](/build/spec/#methods)、[配对 PSK 流程](/build/spec/#pairing-psk-flow)、[动态配对码流程](/build/spec/#dynamic-pairing-code-flow)、[静态配对码流程](/build/spec/#static-pairing-code-flow)、[PAKE](/build/spec/#pake)、[包裹](/build/spec/#wrapping)。
+Spec: [Methods](/spec/#methods), [Pairing PSK Flow](/spec/#pairing-psk-flow), [Dynamic Pairing Code Flow](/spec/#dynamic-pairing-code-flow), [Static Pairing Code Flow](/spec/#static-pairing-code-flow), [PAKE](/spec/#pake), [Wrapping](/spec/#wrapping).
 
 ## 未配对访问及其风险
 
@@ -51,7 +51,7 @@ Sentinel 会话是加密的，但双方都不知道对方是谁。同一网络�
 
 处于未配对源（source）会话中间的攻击者可以听到采集到的音频。因此，源角色需要运营者的明确批准，绝不能是按下播放键所暗示的批准，而带有麦克风或任何其他隐私敏感输入的设备在出厂时应关闭未配对访问。配对之后，服务器就能对该设备进行身份验证。
 
-规范：[未配对访问](/build/spec/#unpaired-access)、[源消息](/build/spec/#source-messages)。
+Spec: [Unpaired Access](/spec/#unpaired-access), [Source messages](/spec/#source-messages).
 
 ## 信任关系的生命周期
 
@@ -69,7 +69,7 @@ flowchart TD
 
 当服务器引用了一条客户端已不再持有的记录时，客户端会改用 Sentinel 密钥完成握手而不是失败，而服务器则（经客户端静态密钥验证身份后）得知自己的凭据已不可用。双方都不会仅凭该信号删除任何内容。只要那条记录还存在，服务器就不会在该设备上播放；它会把问题呈现出来并提供重新配对。如果服务器悄悄回退到未配对播放，攻击者就能通过让设备遗忘来把已配对的设备降级。
 
-规范：[Sentinel 回退](/build/spec/#sentinel-fallback)、[配对记录](/build/spec/#pairing-records)。
+Spec: [Sentinel Fallback](/spec/#sentinel-fallback), [Pairing Records](/spec/#pairing-records).
 
 ## 需要保留什么，以及丢失它的代价
 
@@ -77,7 +77,7 @@ flowchart TD
 
 在**服务器**上：身份密钥对、配对记录和各项批准。丢失密钥对，你就是一个新服务器；以旧身份归档的记录毫无用处，每台设备都必须重新配对。丢失记录，你已配对的设备仍持有它们自己的记录，但你以陌生人的身份连接，由运营者重新配对。丢失批准，则由运营者重新批准。请将密钥对和记录一起备份，否则就都不要备份。
 
-规范：[身份](/build/spec/#identities)、[配对记录](/build/spec/#pairing-records)、[定义](/build/spec/#definitions)。
+Spec: [Identities](/spec/#identities), [Pairing Records](/spec/#pairing-records), [Definitions](/spec/#definitions).
 
 ## 暴力破解与冷却时间
 
@@ -85,7 +85,7 @@ flowchart TD
 
 请在失败的轮次之间加入冷却时间，因为这些限制依赖于操作者刻意的手势操作。如果计数器在重启时被重置，那么控制着音箱智能插座的攻击者就可以反复重置它并继续猜测。以此方式获得的配对记录，即使后来固件更新添加了隐私敏感的角色，也与合法记录无法区分。请添加一个从几秒起步、每失败一个轮次就翻倍的冷却时间，以拖慢反复猜测。
 
-规范：[轮次](/build/spec/#rounds)、[配对窗口](/build/spec/#pairing-window)。
+Spec: [Rounds](/spec/#rounds), [Pairing Window](/spec/#pairing-window).
 
 ## 供合规归档使用
 
@@ -95,4 +95,4 @@ flowchart TD
 
 ## 接下来去哪里查阅
 
-已记录的配对和入门流程位于[用户对服务器的期望](/build/guide/server/ux/)中。设备侧的选择，即提供哪些方式以及如何展示配对码，位于[客户端配对](/build/guide/client/pairing/)中。上述所有内容的规范性文本从规范中的[配对](/build/spec/#pairing)开始。
+The recorded pairing and onboarding flows live in [What users expect from a server](/build/guide/server/ux/). The device-side choices, which methods to offer and how to show a code, are in [client pairing](/build/guide/client/pairing/). The normative text for everything above starts at [Pairing](/spec/#pairing) in the specification.
